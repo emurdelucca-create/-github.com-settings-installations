@@ -25,7 +25,7 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-GE_BASE        = "https://gateway-web.ge.finance"
+GE_BASE        = "https://gestao-bff.ge.finance"
 GE_APP         = "https://app.ge.finance"
 SPREADSHEET_ID = "1OedjVQcNUoqmoPzeRs9TKsoC4LiDtemYs3cZ0--OTUo"
 TARGET_TAB     = "Dados Completos"
@@ -149,7 +149,7 @@ def ge_solicitar_exportacao(token: str, customer_id: str, plan_id: str,
 
     for tentativa in range(1, 10):
         resp = requests.get(
-            f"{GE_BASE}/api/SpreadSheet/GetSpreadSheetSystemNew",
+            f"{GE_BASE}/api/SpreadSheetV2/GetSpreadSheetSystemNew",
             headers=_headers(token, customer_id, plan_id),
             params=params,
             timeout=60,
@@ -186,7 +186,7 @@ def ge_aguardar_e_baixar(token: str, customer_id: str, plan_id: str,
 
     while aguardado < max_espera:
         resp = requests.get(
-            f"{GE_BASE}/api/SpreadSheet/GetSpreadSheetDownloadS3New",
+            f"{GE_BASE}/api/SpreadSheetV2/GetSpreadSheetDownloadS3New",
             headers=_headers(token, customer_id, plan_id),
             params=params,
             timeout=30,
