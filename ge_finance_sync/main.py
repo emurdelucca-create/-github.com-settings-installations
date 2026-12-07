@@ -165,9 +165,13 @@ def ge_solicitar_exportacao(token: str, customer_id: str, plan_id: str,
 
     request_id = (
         data.get("requestId")
+        or data.get("RequestId")
         or data.get("id")
+        or data.get("Id")
         or (data.get("data") if isinstance(data.get("data"), str) else None)
         or (data.get("data", {}).get("requestId") if isinstance(data.get("data"), dict) else None)
+        or (data.get("Data", {}).get("requestId") if isinstance(data.get("Data"), dict) else None)
+        or (data.get("Data", {}).get("RequestId") if isinstance(data.get("Data"), dict) else None)
     )
     if not request_id:
         raise ValueError(f"requestId não encontrado na resposta: {data}")
@@ -199,10 +203,18 @@ def ge_aguardar_e_baixar(token: str, customer_id: str, plan_id: str,
             data.get("download_link")
             or data.get("url")
             or data.get("downloadUrl")
+            or data.get("DownloadUrl")
             or data.get("fileUrl")
+            or data.get("FileUrl")
+            or data.get("Url")
             or (data.get("data") if isinstance(data.get("data"), str) and str(data.get("data", "")).startswith("http") else None)
             or (data.get("data", {}).get("url") if isinstance(data.get("data"), dict) else None)
             or (data.get("data", {}).get("download_link") if isinstance(data.get("data"), dict) else None)
+            or (data.get("Data") if isinstance(data.get("Data"), str) and str(data.get("Data", "")).startswith("http") else None)
+            or (data.get("Data", {}).get("url") if isinstance(data.get("Data"), dict) else None)
+            or (data.get("Data", {}).get("Url") if isinstance(data.get("Data"), dict) else None)
+            or (data.get("Data", {}).get("downloadUrl") if isinstance(data.get("Data"), dict) else None)
+            or (data.get("Data", {}).get("DownloadUrl") if isinstance(data.get("Data"), dict) else None)
         )
         if url:
             log.info("Arquivo pronto! Baixando de: %s", url[:80])
